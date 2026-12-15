@@ -48,7 +48,7 @@
       <div class="legend">
         ${T.hotel ? '<span><i style="background:var(--navy)"></i>Nocleg</span>' : ''}
         ${T.days.map((day, di) => dayColor[di] ? `<span><i style="background:${dayColor[di]}"></i>${d(day.date).getDate()}.${String(d(day.date).getMonth()+1).padStart(2,'0')} – ${esc(day.title)}</span>` : '').join('')}
-        <span><i style="background:#8a8fa8"></i>Lotnisko</span>
+        ${(T.extra||[]).length ? '<span><i style="background:#8a8fa8"></i>Lotnisko</span>' : ''}
       </div>
     </section>
 
@@ -95,7 +95,10 @@
       .bindPopup(`<b>${p.n}. ${esc(p.name)}</b><br>${esc(T.days[p.day].date.split('-').reverse().slice(0,2).join('.'))}${p.note ? '<br>' + esc(p.note) : ''}`);
   });
   // trasa każdej wycieczki: nocleg -> miejsca dnia
-  T.days.forEach((day, di) => {
+  if (T.chain) {
+    for (let i = 1; i < pts.length; i++)
+      L.polyline([[pts[i-1].lat, pts[i-1].lng], [pts[i].lat, pts[i].lng]], { color: dayColor[pts[i].day], weight: 3, dashArray: '8 8', opacity: .9 }).addTo(map);
+  } else T.days.forEach((day, di) => {
     const line = pts.filter(p => p.day === di).map(p => [p.lat, p.lng]);
     if (T.hotel && T.hotel.lat && line.length) line.unshift([T.hotel.lat, T.hotel.lng]);
     if (line.length > 1) L.polyline(line, { color: dayColor[di], weight: 3, dashArray: '8 8', opacity: .9 }).addTo(map);
