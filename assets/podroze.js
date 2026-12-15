@@ -73,7 +73,7 @@
 
     ${T.tips && T.tips.length ? `<section class="tips"><h2>Na przyszłość</h2><ul>${T.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>` : ''}
   </div>
-  <footer><a href="../">← Wszystkie podróże</a><br>Nasze podróże · Daniel P.</footer>`;
+  <footer><a href="../">← Wszystkie podróże</a><br>Nasze podróże · Piskorki</footer>`;
 
   if (!window.L) { document.getElementById('map').innerHTML = '<p style="padding:20px">Nie udało się wczytać mapy. Odśwież stronę.</p>'; return; }
   // mapa
