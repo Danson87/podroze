@@ -78,9 +78,8 @@
   if (!window.L) { document.getElementById('map').innerHTML = '<p style="padding:20px">Nie udało się wczytać mapy. Odśwież stronę.</p>'; return; }
   // mapa
   const map = L.map('map', { scrollWheelZoom: false });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19, subdomains: 'abcd',
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 18, attribution: 'Tiles &copy; Esri'
   }).addTo(map);
   const icon = (cls, txt, col) => L.divIcon({ className: '', html: `<div class="pin ${cls}"${col ? ` style="background:${col}"` : ''}>${txt}</div>`, iconSize: [30, 30], iconAnchor: [15, 15] });
   const all = [];
