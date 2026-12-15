@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chorwacja 2026 · Nasze podróże</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../assets/podroze.css?v=4">
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ======== DANE PODRÓŻY — tylko tę część zmieniasz przy kolejnych wyjazdach ======== */
+window.TRIP = {
+  title: "Chorwacja",
+  subtitle: "Samochodem przez Bratysławę na wyspę Krk, a na koniec Wenecja",
+  from: "2026-06-20",
+  to: "2026-07-03",
+  intro: "Dwa tygodnie w drodze: nocleg w Bratysławie, wakacje w Malinskiej na wyspie Krk z wypadami do miasta Krk, Vrbnika i Baški, a na koniec kemping Fusina i cały dzień w Wenecji.",
+  chain: true,
+  stats: [
+    { v: 14, k: "dni" },
+    { v: 3, k: "kraje" },
+    { v: 1, k: "wyspa" },
+    { v: 9, k: "miejsc na mapie" }
+  ],
+  days: [
+    { date: "2026-06-20", title: "Wyjazd i nocleg w Bratysławie",
+      text: "Start podróży samochodem i pierwszy przystanek na noc w stolicy Słowacji.",
+      places: [
+        { name: "Bratysława", lat: 48.1486, lng: 17.1077,
+          note: "Stolica Słowacji nad Dunajem, z zamkiem na wzgórzu i zwartą starówką. Nasz nocleg w połowie drogi." }
+      ] },
+    { date: "2026-06-21", title: "Przyjazd na wyspę Krk",
+      text: "Przez most na wyspę Krk i do Malinskiej, naszej bazy na większość wyjazdu.",
+      places: [
+        { name: "Malinska, wyspa Krk", lat: 45.1245, lng: 14.5285,
+          note: "Nadmorska miejscowość na zachodnim wybrzeżu wyspy Krk, z promenadą i małym portem. Krk łączy z lądem most, więc dojeżdża się samochodem." }
+      ] },
+    { date: "2026-06-22", title: "Wakacje i wycieczki po Krku",
+      text: "Dni na wyspie z bazą w Malinskiej: plażowanie na plaży Jert i wypady po całym Krku – miasto Krk, Vrbnik z najwęższą uliczką i Baška.",
+      places: [
+        { name: "Plaża Jert", lat: 45.0401, lng: 14.4738,
+          note: "Nasza plaża na Krku, niedaleko Pinezići: kilka małych zatoczek połączonych w jedną, czysta woda i cień pod drzewami." },
+        { name: "Miasto Krk", lat: 45.0270, lng: 14.5752,
+          note: "Stolica wyspy: kamienna starówka otoczona murami, katedra i port pełen łodzi." },
+        { name: "Vrbnik", lat: 45.0756, lng: 14.6748,
+          note: "Miasteczko na wysokiej skale nad morzem, słynące z wina Žlahtina i krętych, kamiennych uliczek." },
+        { name: "Najwęższa uliczka (Klančić)", lat: 45.0749, lng: 14.6754,
+          note: "Uliczka w Vrbniku uznawana za jedną z najwęższych na świecie – w najwęższym miejscu ma około 40 cm." },
+        { name: "Baška", lat: 44.9693, lng: 14.7537,
+          note: "Miejscowość na południu Krku z długą żwirową plażą Vela plaža i widokiem na góry." }
+      ] },
+    { date: "2026-07-01", title: "Przejazd do Włoch – kemping Fusina",
+      text: "Z Krku do Włoch, na kemping Fusina nad laguną wenecką.",
+      places: [
+        { name: "Kemping Fusina", lat: 45.4206, lng: 12.2563,
+          note: "Kemping nad laguną wenecką, skąd łodzie płyną prosto do Wenecji." }
+      ] },
+    { date: "2026-07-02", title: "Cały dzień w Wenecji",
+      text: "Wodną taksówką z kempingu Fusina do Wenecji i cały dzień w mieście: kanały, mosty i przejażdżka gondolą.",
+      places: [
+        { name: "Wenecja", lat: 45.4341, lng: 12.3388,
+          note: "Miasto na wodzie: kanały, gondole, Plac Świętego Marka i most Rialto." }
+      ] },
+    { date: "2026-07-03", title: "Powrót do domu",
+      text: "Droga powrotna samochodem z Włoch do Polski." }
+  ],
+  tips: []
+};
+/* ======== KONIEC DANYCH ======== */
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../assets/podroze.js?v=4"></script>
+</body>
+</html>
