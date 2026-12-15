@@ -15,6 +15,10 @@
   const app = document.getElementById('app');
 
   // lista wszystkich punktów (numerowane w kolejności dni)
+  const COLORS = ['#14a89b','#f2811d','#7a4fd1','#2d7ff0','#3aa655','#e0a800','#d1495b','#00897b'];
+  const dayColor = {};
+  let ci = 0;
+  T.days.forEach((day, di) => { if ((day.places || []).length) dayColor[di] = COLORS[ci++ % COLORS.length]; });
   const pts = [];
   T.days.forEach((day, di) => (day.places || []).forEach(p => pts.push({ ...p, day: di })));
   pts.forEach((p, i) => p.n = i + 1);
@@ -43,8 +47,8 @@
       <div id="map"></div>
       <div class="legend">
         ${T.hotel ? '<span><i style="background:var(--navy)"></i>Nocleg</span>' : ''}
-        <span><i style="background:var(--pink)"></i>Odwiedzone miejsca (numer = kolejność)</span>
-        <span><i style="background:var(--teal)"></i>Lotnisko / port</span>
+        ${T.days.map((day, di) => dayColor[di] ? `<span><i style="background:${dayColor[di]}"></i>${d(day.date).getDate()}.${String(d(day.date).getMonth()+1).padStart(2,'0')} – ${esc(day.title)}</span>` : '').join('')}
+        <span><i style="background:#8a8fa8"></i>Lotnisko</span>
       </div>
     </section>
 
@@ -57,14 +61,14 @@
         return `<article class="day" data-day="${di}">
           <div class="date"><b>${dt.getDate()}.${String(dt.getMonth()+1).padStart(2,'0')}</b><span>${DNI[dt.getDay()]}</span></div>
           <div><h3>${esc(day.title)}</h3>${day.text ? `<p>${esc(day.text)}</p>` : ''}
-          <div class="tags">${mine.map(p => `<span class="tag">${p.n}. ${esc(p.name)}</span>`).join('')}</div></div>
+          <div class="tags">${mine.map(p => `<span class="tag" style="background:${dayColor[di]}1f;color:${dayColor[di]}">${p.n}. ${esc(p.name)}</span>`).join('')}</div></div>
         </article>`;}).join('')}
       </div>
     </section>
 
     <section>
       <h2>Warte zobaczenia</h2><p class="lead">Miejsca z tej podróży</p>
-      <div class="places">${pts.filter(p => p.note).map(p => `<div class="place" data-n="${p.n}"><h4>${esc(p.name)}<small>${p.n}</small></h4><p>${esc(p.note)}</p></div>`).join('')}</div>
+      <div class="places">${pts.filter(p => p.note).map(p => `<div class="place" data-n="${p.n}"><h4>${esc(p.name)}<small style="color:${dayColor[p.day]}">${p.n}</small></h4><p>${esc(p.note)}</p></div>`).join('')}</div>
     </section>
 
     ${T.tips && T.tips.length ? `<section class="tips"><h2>Na przyszłość</h2><ul>${T.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>` : ''}
@@ -74,27 +78,28 @@
   if (!window.L) { document.getElementById('map').innerHTML = '<p style="padding:20px">Nie udało się wczytać mapy. Odśwież stronę.</p>'; return; }
   // mapa
   const map = L.map('map', { scrollWheelZoom: false });
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 18, attribution: '&copy; OpenStreetMap'
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    maxZoom: 19, subdomains: 'abcd',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
   }).addTo(map);
-  const icon = (cls, txt) => L.divIcon({ className: '', html: `<div class="pin ${cls}">${txt}</div>`, iconSize: [30, 30], iconAnchor: [15, 15] });
+  const icon = (cls, txt, col) => L.divIcon({ className: '', html: `<div class="pin ${cls}"${col ? ` style="background:${col}"` : ''}>${txt}</div>`, iconSize: [30, 30], iconAnchor: [15, 15] });
   const all = [];
   const markers = {};
-  (T.extra || []).forEach(p => { all.push([p.lat, p.lng]); L.marker([p.lat, p.lng], { icon: icon('port', p.icon || '✈') }).addTo(map).bindPopup(`<b>${esc(p.name)}</b>`); });
+  (T.extra || []).forEach(p => { all.push([p.lat, p.lng]); L.marker([p.lat, p.lng], { icon: icon('', p.icon || '✈', '#8a8fa8') }).addTo(map).bindPopup(`<b>${esc(p.name)}</b>`); });
   if (T.hotel && T.hotel.lat) {
     all.push([T.hotel.lat, T.hotel.lng]);
     L.marker([T.hotel.lat, T.hotel.lng], { icon: icon('hotel', '⌂'), zIndexOffset: 500 }).addTo(map).bindPopup(`<b>${esc(T.hotel.name)}</b><br>Nocleg`);
   }
   pts.forEach(p => {
     all.push([p.lat, p.lng]);
-    markers[p.n] = L.marker([p.lat, p.lng], { icon: icon(p.port ? 'port' : '', p.n) }).addTo(map)
+    markers[p.n] = L.marker([p.lat, p.lng], { icon: icon('', p.n, dayColor[p.day]) }).addTo(map)
       .bindPopup(`<b>${p.n}. ${esc(p.name)}</b><br>${esc(T.days[p.day].date.split('-').reverse().slice(0,2).join('.'))}${p.note ? '<br>' + esc(p.note) : ''}`);
   });
   // trasa każdej wycieczki: nocleg -> miejsca dnia
   T.days.forEach((day, di) => {
     const line = pts.filter(p => p.day === di).map(p => [p.lat, p.lng]);
     if (T.hotel && T.hotel.lat && line.length) line.unshift([T.hotel.lat, T.hotel.lng]);
-    if (line.length > 1) L.polyline(line, { color: '#ff4da4', weight: 3, dashArray: '8 8', opacity: .85 }).addTo(map);
+    if (line.length > 1) L.polyline(line, { color: dayColor[di], weight: 3, dashArray: '8 8', opacity: .9 }).addTo(map);
   });
   map.fitBounds(all, { padding: [30, 30] });
 
