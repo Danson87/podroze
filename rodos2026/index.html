@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rodos 2026 · Nasze podróże</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../assets/podroze.css">
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ======== DANE PODRÓŻY — tylko tę część zmieniasz przy kolejnych wyjazdach ======== */
+window.TRIP = {
+  title: "Rodos",
+  subtitle: "Przygoda, której nikt nie planował",
+  from: "2026-09-08",
+  to: "2026-09-16",
+  intro: "Dziewięć dni na Rodos z bazą w Faliraki: starożytne Lindos, wietrzne Prasonisi, Dolina Motyli i rejs na kolorową Symi.",
+  stats: [
+    { v: 9, k: "dni" },
+    { v: 8, k: "nocy" },
+    { v: 6, k: "miejsc na mapie" },
+    { v: 2, k: "wyspy" }
+  ],
+  hotel: { name: "Cyprotel Faliraki", lat: 36.3478, lng: 28.2024 },
+  extra: [
+    { name: "Lotnisko Rodos-Diagoras (RHO)", lat: 36.4054, lng: 28.0862, icon: "✈" }
+  ],
+  days: [
+    { date: "2026-09-08", title: "Przylot i hotel w Faliraki",
+      text: "Przylot na lotnisko Diagoras i przejazd do hotelu Cyprotel Faliraki, naszej bazy na cały pobyt." },
+    { date: "2026-09-10", title: "Wieczór w Faliraki",
+      text: "Wieczór i noc w okolicy hotelu." },
+    { date: "2026-09-11", title: "Lindos i Prasonisi",
+      text: "Najdłuższa wycieczka: widoki na wybrzeże z góry, akropol w Lindos i południowy cypel wyspy, Prasonisi.",
+      places: [
+        { name: "Akropol w Lindos", lat: 36.0912, lng: 28.0878,
+          note: "Starożytny akropol na skale nad białym miasteczkiem Lindos, z kolumnadą świątyni Ateny Lindyjskiej i widokiem na morze." },
+        { name: "Zatoka św. Pawła", lat: 36.0866, lng: 28.0853,
+          note: "Mała, prawie zamknięta zatoka tuż pod akropolem w Lindos." },
+        { name: "Prasonisi", lat: 35.8808, lng: 27.7642,
+          note: "Najdalej wysunięty na południe cypel Rodos, gdzie Morze Egejskie spotyka się z Morzem Śródziemnym. Raj dla kitesurferów." }
+      ] },
+    { date: "2026-09-13", title: "Dolina Motyli",
+      text: "Wycieczka w głąb wyspy, do zielonego wąwozu Petaloudes.",
+      places: [
+        { name: "Dolina Motyli (Petaloudes)", lat: 36.3326, lng: 28.0614,
+          note: "Zacieniony wąwóz ze strumieniem, wodospadami i drewnianymi mostkami. Latem zlatują się tu tysiące ciem nazywanych motylami." }
+      ] },
+    { date: "2026-09-16", title: "Rejs na Symi",
+      text: "Wyprawa statkiem z miasta Rodos na sąsiednią wyspę Symi.",
+      places: [
+        { name: "Port w mieście Rodos", lat: 36.4510, lng: 28.2265, port: true,
+          note: "Port w stolicy wyspy, skąd wypływają statki na Symi." },
+        { name: "Symi – port Gialos", lat: 36.6167, lng: 27.8385,
+          note: "Malownicza wyspa z kolorowymi, neoklasycystycznymi domami ułożonymi amfiteatralnie wokół portu Gialos." }
+      ] }
+  ],
+  tips: []
+};
+/* ======== KONIEC DANYCH ======== */
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../assets/podroze.js"></script>
+</body>
+</html>
